@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Геотехникийн аюулын мэдээлэх тайлан - Барууннаран баруун уурхай</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* TARP color override: Normal = green, Level 1 = yellow, Level 2 = orange, Level 3 = red */
+    :root {
+      --tarp-normal: #16a34a;
+      --tarp-level-1: #facc15;
+      --tarp-level-2: #f97316;
+      --tarp-level-3: #dc2626;
+      --tarp-text-dark: #111827;
+      --tarp-text-light: #ffffff;
+    }
+
+    .risk-strip[data-level="Level-normal"] {
+      border-color: var(--tarp-normal) !important;
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.14), rgba(22, 163, 74, 0.04)) !important;
+    }
+    .risk-strip[data-level="Level-1"] {
+      border-color: var(--tarp-level-1) !important;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.25), rgba(250, 204, 21, 0.07)) !important;
+    }
+    .risk-strip[data-level="Level-2"] {
+      border-color: var(--tarp-level-2) !important;
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.05)) !important;
+    }
+    .risk-strip[data-level="Level-3"] {
+      border-color: var(--tarp-level-3) !important;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.16), rgba(220, 38, 38, 0.05)) !important;
+    }
+
+    #riskBadge[data-level="Level-normal"] {
+      background: var(--tarp-normal) !important;
+      color: var(--tarp-text-light) !important;
+    }
+    #riskBadge[data-level="Level-1"] {
+      background: var(--tarp-level-1) !important;
+      color: var(--tarp-text-dark) !important;
+    }
+    #riskBadge[data-level="Level-2"] {
+      background: var(--tarp-level-2) !important;
+      color: var(--tarp-text-light) !important;
+    }
+    #riskBadge[data-level="Level-3"] {
+      background: var(--tarp-level-3) !important;
+      color: var(--tarp-text-light) !important;
+    }
+
+    .tarp-legend span[data-level="Level-normal"] i { background: var(--tarp-normal) !important; }
+    .tarp-legend span[data-level="Level-1"] i { background: var(--tarp-level-1) !important; }
+    .tarp-legend span[data-level="Level-2"] i { background: var(--tarp-level-2) !important; }
+    .tarp-legend span[data-level="Level-3"] i { background: var(--tarp-level-3) !important; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toolbar label {
+      font-weight: 700;
+    }
+    .toolbar select,
+    .toolbar button {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: #ffffff;
+      font: inherit;
+    }
+    .toolbar button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    @media print {
+      .toolbar,
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toolbar no-print" aria-label="Тайлангийн хэрэгсэл">
+      <label for="riskSelect">TARP түвшин</label>
+      <select id="riskSelect" aria-label="TARP түвшин сонгох">
+        <option value="Level-normal">TARP Normal Level - Ногоон</option>
+        <option value="Level-1">TARP 1 Level - Шар</option>
+        <option value="Level-2" selected>TARP 2 Level - Улбар шар</option>
+        <option value="Level-3">TARP 3 Level - Улаан</option>
+      </select>
+      <button id="printBtn" type="button">PDF/Хэвлэх</button>
+    </aside>
+<main class="report-page" id="report">
+      <header class="report-header">
+        <div class="title-block">
+          <p class="eyebrow">Geotechnical Hazard Notification</p>
+          <h1 contenteditable="false">Геотехникийн аюулыг мэдээлэх тайлан</h1>
+          <p class="subtitle" contenteditable="false">Барууннаран (баруун) уурхайн урд хажуу налууд дугуй хэлбэрийн цууралт үүсч, суулт явагдсан.</p>
+        </div>
+        <div class="header-meta">
+          <img src="assets/logo.jpeg?v=tarp-normal-20260704" alt="Компанийн лого" class="logo" />
+          <div class="date-card">
+            <span>Огноо</span>
+            <strong contenteditable="false">2026.07.03</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card accent-red">
+          <span class="label">Аюулын төрөл</span>
+          <strong contenteditable="false">Доголын хэмжээний нуралт гулсалт</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">Байрлал</span>
+          <strong contenteditable="false">Баруун уурхайн урд хажуу налуу, ахилтын бүс</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">Ramp</span>
+          <strong contenteditable="false">1</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">RL, м</span>
+          <strong contenteditable="false">1558</strong>
+        </article>
+      </section>
+
+      <section class="panel key-finding">
+        <div class="section-heading">
+          <span class="icon">!</span>
+          <div>
+            <h2>Гол мэдээлэл</h2>
+            <p>Илэрсэн нөхцөл, хамрах хүрээ, эрсдэлийн анхан шатны үнэлгээ</p>
+          </div>
+        </div>
+        <div class="finding-content">
+          <p contenteditable="false">
+            Барууннаран (баруун) уурхайн урд хажуу налуугийн нүүр хэсэгт дугуй хэлбэрийн зэрэгцээ цууралт үүсч, суулт явагдсан.
+          </p>
+          <p contenteditable="false">
+            Цууралт нь RL-1550 10м доголын ирмэгээс <strong>9 м</strong> зайд байрлаж, урт нь ойролцоогоор <strong>20 м</strong> болон <strong>80 м</strong> зэрэгцээ байрлалтай байна.
+          </p>
+          <div class="risk-strip" id="riskStrip" data-level="Level-2">
+            <span>TARP түвшин / Risk Rate</span>
+            <strong id="riskBadge" data-level="Level-2">TARP 2 Level - Улбар шар</strong>
+          </div>
+          <div class="tarp-legend" aria-label="TARP өнгөний тайлбар">
+            <span data-level="Level-normal"><i></i>TARP Normal Level - Ногоон</span>
+            <span data-level="Level-1"><i></i>TARP 1 Level - Шар</span>
+            <span data-level="Level-2"><i></i>TARP 2 Level - Улбар шар</span>
+            <span data-level="Level-3"><i></i>TARP 3 Level - Улаан</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-column visual-section">
+        <article class="panel visual-main">
+          <div class="section-heading small">
+            <span class="icon map">⌖</span>
+            <div>
+              <h2>Байршлын зураг</h2>
+              <p>Баруун уурхайн урд хажуу налуу, ахилтын бүс</p>
+            </div>
+          </div>
+          <figure class="image-frame clickable" data-caption="Байршлын зураг - цууралт тэмдэглэсэн хэсэг">
+            <img src="assets/location-map.JPG?v=tarp-normal-20260704" alt="Байршлын зураг - цууралт тэмдэглэсэн хэсэг" />
+            <figcaption>Цууралт илэрсэн хэсгийн төлөвлөгөөний зураг</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel visual-stack">
+          <div class="section-heading small">
+            <span class="icon photo">◧</span>
+            <div>
+              <h2>Харагдах байдал</h2>
+              <p>Талбай дээрх фото болон гадаргын хэлбэрийн үзүүлэлт</p>
+            </div>
+          </div>
+          <figure class="image-frame clickable" data-caption="Налуугийн огтлол / гадаргын хэлбэр">
+            <img src="assets/slope-section.JPG?v=tarp-normal-20260704" alt="Налуугийн огтлол дээрх цууралт" />
+          </figure>
+          <div class="photo-grid">
+            <figure class="image-frame clickable" data-caption="Цууралт - зураг 1">
+              <img src="assets/crack-photo-1.jpg?v=tarp-normal-20260704" alt="Цууралт илэрсэн талбайн зураг 1" />
+            </figure>
+            <figure class="image-frame clickable" data-caption="Цууралт - зураг 2">
+              <img src="assets/crack-photo-2.jpg?v=tarp-normal-20260704" alt="Цууралт илэрсэн талбайн зураг 2" />
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="section-heading">
+          <span class="icon shield">✓</span>
+          <div>
+            <h2>Аюулыг хянах арга хэмжээ</h2>
+            <p>Ажил эхлэхээс өмнө мөрдөх хяналт, зөвшөөрөл, ажлын аргачлал</p>
+          </div>
+        </div>
+
+        <ol class="control-list">
+          <li contenteditable="false">
+            Эрсдэл бүхий талбайд геотехникийн аюултай бүс ялгасан ба орох гарах замыг блоклон хаах шаардлагатай.
+          </li>
+          <li contenteditable="false">
+            Цууралттай хэсэгт олборлолтын ажил хийх шаардлагатай бол геотехникийн инженерт урьдчилан мэдэгдэж, эрсдэлийн үнэлгээг хийж, мөрдөж ажиллана.
+          </li>
+          <li contenteditable="false">
+            Тухайн эрсдэлтэй хэсэгт өөрчлөлт буюу тогтворгүй нөхцөл байдал үүсэх тохиолдолд геотехникийн
+            инженерт яаралтай мэдэгдэж шалгуулах шаардлагатай.
+          </li>
+        </ol>
+      </section>
+
+      <section class="recommendations">
+        <article class="mini-card">
+          <h3>Нэмэлт санал</h3>
+          <p contenteditable="false">Цууралттай хэсгийг тэмдэглэгээ, анхааруулах самбар, түр хязгаарлалтын бүсээр ялгаж, хөдөлгөөнийг чиглүүлэх.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Хэмжилт</h3>
+          <p contenteditable="false">Цууралтын урт, өргөн, идэвхжилтийг тэмдэглэн өдөр тутмын хяналтын хуудаст бүртгэх.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Дахин үнэлгээ</h3>
+          <p contenteditable="false">Цууралт тэлэх, суулт нэмэгдэх, усжилт ажиглагдах тохиолдолд TARP түвшинг дахин үнэлэх.</p>
+        </article>
+      </section>
+
+      <footer class="report-footer">
+        <div>
+          
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox no-print" role="dialog" aria-modal="true" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Хаах">×</button>
+    <img id="lightboxImage" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // TARP түвшингийн өнгөний үндсэн тохиргоо:
+    // Normal = ногоон, 1 = шар, 2 = улбар шар, 3 = улаан.
+    (function () {
+      const TARP_LEVELS = {
+        'Level-normal': { text: 'TARP Normal Level - Ногоон', color: '#16a34a', textColor: '#ffffff' },
+        'Level-1': { text: 'TARP 1 Level - Шар', color: '#facc15', textColor: '#111827' },
+        'Level-2': { text: 'TARP 2 Level - Улбар шар', color: '#f97316', textColor: '#ffffff' },
+        'Level-3': { text: 'TARP 3 Level - Улаан', color: '#dc2626', textColor: '#ffffff' }
+      };
+
+      function normalizeLevel(level) {
+        if (!level) return 'Level-2';
+        const value = String(level).trim();
+        if (TARP_LEVELS[value]) return value;
+
+        if (/normal/i.test(value)) return 'Level-normal';
+
+        const match = value.match(/(?:Level|TARP\s*Level|TARP)[\s-]*(\d)/i);
+        if (match) {
+          const number = match[1];
+          if (number === '1') return 'Level-1';
+          if (number === '2') return 'Level-2';
+          if (number === '3') return 'Level-3';
+          // Legacy highest level from older template: map Level-4 to current red Level-3.
+          if (number === '4') return 'Level-3';
+        }
+
+        return 'Level-2';
+      }
+
+      function applyTarpLevel(level) {
+        const normalizedLevel = normalizeLevel(level);
+        const config = TARP_LEVELS[normalizedLevel];
+
+        const riskStrip = document.getElementById('riskStrip');
+        const riskBadge = document.getElementById('riskBadge');
+        const riskSelect = document.getElementById('riskSelect');
+
+        if (riskStrip) {
+          riskStrip.dataset.level = normalizedLevel;
+          riskStrip.style.borderColor = config.color;
+        }
+
+        if (riskBadge) {
+          riskBadge.dataset.level = normalizedLevel;
+          riskBadge.textContent = config.text;
+          riskBadge.style.backgroundColor = config.color;
+          riskBadge.style.color = config.textColor;
+        }
+
+        if (riskSelect) {
+          riskSelect.value = normalizedLevel;
+        }
+      }
+
+      function initTarpControls() {
+        const riskBadge = document.getElementById('riskBadge');
+        const riskStrip = document.getElementById('riskStrip');
+        const riskSelect = document.getElementById('riskSelect');
+        const printBtn = document.getElementById('printBtn');
+
+        const initialLevel =
+          (riskSelect && riskSelect.value) ||
+          (riskBadge && riskBadge.dataset.level) ||
+          (riskStrip && riskStrip.dataset.level) ||
+          'Level-2';
+
+        applyTarpLevel(initialLevel);
+
+        if (riskSelect) {
+          riskSelect.addEventListener('change', function (event) {
+            applyTarpLevel(event.target.value);
+          });
+        }
+
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTarpControls);
+      } else {
+        initTarpControls();
+      }
+
+      window.applyTarpLevel = applyTarpLevel;
+    })();
+  </script>
+</body>
+</html>
